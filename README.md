@@ -111,9 +111,10 @@ all methods in a given cell face the same target.
 
 ## Reproduce
 
-To match the recorded run most closely, use Python 3.13 and the pinned package
-versions below. A run with other versions may be useful, but its neural results
-need not be byte-identical.
+Use Python 3.13 and the pinned packages below. The current environment
+uses PyTorch 2.13.0 and reproduced the committed numerical results within
+`1e-12` on Apple silicon. See [Provenance](PROVENANCE.md#committed-run) for
+the package versions that generated the reference outputs.
 
 ```bash
 git clone https://github.com/AsiaeeLab/calm-cate.git

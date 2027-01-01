@@ -65,10 +65,13 @@ of the remote repository's identity.
 - Threads: common BLAS/OpenMP environment variables and PyTorch intra/inter-op threads set to 1
 - Replicates: all 20 shipped seeds for each sweep cell
 
-The exact dependency versions are listed in `requirements.txt`. This is the
-minimal environment used by these two scripts, not the dependency list for all
-upstream notebooks and real-data analyses. The upstream repository states that
-its full codebase was developed and tested with Python 3.10.
+The package versions above describe the recorded run. The current
+`requirements.txt` pins PyTorch 2.13.0 to address
+[GHSA-rrmf-rvhw-rf47](https://github.com/advisories/GHSA-rrmf-rvhw-rf47).
+A CPU rerun with Python 3.13.11 on Apple silicon reproduced all four reference
+CSVs within an absolute tolerance of `1e-12`, with identical comparison
+outcomes. The upstream repository states that its full codebase was developed
+and tested with Python 3.10.
 
 The scripts import the upstream DGP and utilities. The parity check also imports
 the private helper `_fit_cate_mlp`; exact neural values can vary under a
